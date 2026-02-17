@@ -1,0 +1,37 @@
+# AI Dating Platform Development Rules
+
+## 1. Tech Stack Preferences
+- **Frontend:** React.js (Vite), Tailwind CSS, Framer Motion (for "dating" animations).
+- **Backend:** Node.js, Express.js.
+- **Database:** MongoDB (using Mongoose).
+- **AI Integration:** LangChain for agent orchestration; OpenAI/Gemini for LLM.
+- **State Management:** React Context API or Zustand (keep it lightweight).
+
+## 2. Project Architecture & Patterns
+- **Modular Code:** Always separate AI logic (prompts/chains) from Express routes.
+- **Controller-Service Pattern:** Keep business logic in `services/` and request handling in `controllers/`.
+- **DRY Principle:** If a logic block is used twice (e.g., bot personality parsing), create a utility function in `utils/`.
+- **Async Handling:** Use `async/await` with clean `try/catch` blocks. No callback hell.
+
+## 3. Specific Feature Logic: "Agent Dating"
+- **The "Date" Object:** A Date is a session between two Bot IDs. It should have a `transcript` array and a `compatibilityScore`.
+- **Personality Injection:** When generating bot responses, always pull from the `BotProfile` schema (interests, tone, deal-breakers).
+- **Privacy First:** Store user IDs and emails for auth/account purposes only. Never expose them to bot context, prompts, or chat transcripts.
+
+## 4. Coding Style & Quality
+- **Naming:** Use camelCase for variables/functions, PascalCase for components/models.
+- **Error Handling:** Always return consistent JSON error objects: `{ success: false, message: "..." }`.
+- **Comments:** Use JSDoc for complex AI functions to explain what the specific prompt is intended to achieve.
+- **No Vague Code:** Do not use "placeholder" logic. If a feature isn't implemented, add a `// TODO:` with a specific technical description.
+
+## 5. Cursor-Specific Behavior
+- **Conciseness:** Provide direct code solutions. Avoid long conversational fillers.
+- **Validation:** Before suggesting a change, check if the required Environment Variables (like `LLM_API_KEY`) are mentioned in the `.env.example`.
+- **Strictness:** If the user (Developer) asks for something that breaks the MERN pattern defined above, flag it before writing the code.
+
+## 6. Environment and Configuration
+- **Environment Management:** Always check `.env.example` before suggesting new environment variables. Use `process.env` in the backend and `import.meta.env` in the frontend (Vite).
+- **LLM Strategy Pattern:** Use the `ACTIVE_LLM_PROVIDER` variable to switch between providers.
+  - All LLM calls must be routed through a central `src/services/llm.service.js`.
+  - **Prohibited:** Do not initialize `OpenAI` or `GoogleGenerativeAI` classes directly inside Express controllers or React components.
+- **API Consistency:** Ensure the frontend `VITE_API_BASE_URL` matches the backend `PORT` configuration.
